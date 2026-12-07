@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080a12">
+  <title>SoundLab 2.0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#">
+      <div class="brand-icon">S</div>
+      <div>
+        <strong>SOUND<span>LAB</span></strong>
+        <small>AUDIO EXPERIENCE 2.0</small>
+      </div>
+    </a>
+
+    <div class="top-status">
+      <span class="status-dot"></span>
+      <span id="systemStatus">SISTEMA PRONTO</span>
+    </div>
+
+    <button class="icon-button" id="themeInfo" title="Sobre o SoundLab">ⓘ</button>
+  </header>
+
+  <main class="app">
+    <section class="hero">
+      <div>
+        <div class="eyebrow"><span></span> YOUR PERSONAL AUDIO STUDIO</div>
+        <h1>Feel the <span>sound.</span></h1>
+        <p>Controle, visualize e transforme sua experiência sonora.</p>
+      </div>
+      <div class="version">SL / 02.0</div>
+    </section>
+
+    <section class="workspace">
+      <div class="main-column">
+
+        <!-- PLAYER -->
+        <section class="panel player-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-tag">01 / PLAYER</span>
+              <h2>Now playing</h2>
+            </div>
+            <span class="live-label" id="playState">● STANDBY</span>
+          </div>
+
+          <div class="track-info">
+            <div class="track-art" id="trackArt">
+              <div class="art-ring"></div>
+              <div class="art-symbol">♫</div>
+            </div>
+            <div class="track-text">
+              <h3 id="trackName">Nenhum áudio selecionado</h3>
+              <p id="trackDetails">Importe um arquivo para começar</p>
+            </div>
+            <div class="track-format" id="trackFormat">---</div>
+          </div>
+
+          <div class="progress-area">
+            <span id="currentTime">00:00</span>
+            <input type="range" id="seekBar" min="0" max="1000" value="0">
+            <span id="duration">00:00</span>
+          </div>
+
+          <div class="player-controls">
+            <button class="control-button secondary" id="stopBtn" title="Parar">■</button>
+            <button class="control-button play-button" id="playBtn" title="Reproduzir">▶</button>
+            <button class="control-button secondary" id="restartBtn" title="Reiniciar">↺</button>
+
+            <div class="volume-control">
+              <button class="icon-button" id="muteBtn" title="Silenciar">🔊</button>
+              <input type="range" id="volumeBar" min="0" max="100" value="80">
+            </div>
+          </div>
+
+          <audio id="audioPlayer" preload="metadata"></audio>
+
+          <div class="upload-zone" id="dropZone">
+            <div class="upload-icon">＋</div>
+            <div>
+              <strong>Arraste seu áudio aqui</strong>
+              <p>ou <label for="audioFile">selecione um arquivo</label></p>
+            </div>
+            <span class="file-support">MP3 · WAV · OGG · M4A</span>
+            <input type="file" id="audioFile" accept="audio/*" hidden>
+          </div>
+
+          <div class="source-actions">
+            <button class="source-button active" id="fileModeBtn">♫ ARQUIVO</button>
+            <button class="source-button" id="micModeBtn">🎙 MICROFONE</button>
+          </div>
+          <p class="mic-note" id="micNote">O microfone solicitará permissão do navegador.</p>
+        </section>
+
+        <!-- VISUALIZER -->
+        <section class="panel visual-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-tag">02 / VISUALIZER</span>
+              <h2>Sound in motion</h2>
+            </div>
+            <span class="visualizer-status" id="visualizerStatus">WAITING FOR AUDIO</span>
+          </div>
+
+          <div class="visualizer-container">
+            <canvas id="visualizer"></canvas>
+            <div class="visualizer-overlay">
+              <span id="visualizerModeLabel">SPECTRUM / CIRCULAR</span>
+              <span id="visualizerFrequency">0 Hz</span>
+            </div>
+          </div>
+
+          <div class="visual-modes">
+            <button class="mode-button active" data-mode="circular">◉ CIRCULAR</button>
+            <button class="mode-button" data-mode="bars">▥ BARS</button>
+            <button class="mode-button" data-mode="wave">∿ WAVE</button>
+          </div>
+        </section>
+
+        <!-- EQUALIZER -->
+        <section class="panel equalizer-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-tag">03 / FREQUENCY CONTROL</span>
+              <h2>10-band equalizer</h2>
+            </div>
+            <button class="reset-button" id="resetEq">↺ RESET</button>
+          </div>
+
+          <div class="eq-presets">
+            <label for="presetSelect">PRESET</label>
+            <select id="presetSelect">
+              <option value="flat">Flat</option>
+              <option value="bass">Bass Boost</option>
+              <option value="electronic">Electronic</option>
+              <option value="vocal">Vocal</option>
+              <option value="rock">Rock</option>
+              <option value="treble">Treble Boost</option>
+              <option value="night">Night Mode</option>
+            </select>
+          </div>
+
+          <div class="eq-bands" id="eqBands">
+            <!-- Bandas criadas pelo JavaScript -->
+          </div>
+
+          <div class="eq-footer">
+            <span>−12 dB</span>
+            <span>0 dB = ORIGINAL</span>
+            <span>+12 dB</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- SIDE PANEL -->
+      <aside class="side-column">
+        <section class="panel analysis-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-tag">04 / ANALYSIS</span>
+              <h2>Audio metrics</h2>
+            </div>
+            <span class="analysis-icon">⌁</span>
+          </div>
+
+          <div class="metric">
+            <div class="metric-label"><span>LOW FREQUENCY</span><strong id="lowValue">0%</strong></div>
+            <div class="metric-track"><div id="lowMeter"></div></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span>MID FREQUENCY</span><strong id="midValue">0%</strong></div>
+            <div class="metric-track"><div id="midMeter"></div></div>
+          </div>
+          <div class="metric">
+            <div class="metric-label"><span>HIGH FREQUENCY</span><strong id="highValue">0%</strong></div>
+            <div class="metric-track"><div id="highMeter"></div></div>
+          </div>
+
+          <div class="metric-divider"></div>
+
+          <div class="data-row">
+            <span>PEAK LEVEL</span>
+            <strong id="peakValue">0%</strong>
+          </div>
+          <div class="data-row">
+            <span>SAMPLE RATE</span>
+            <strong id="sampleRate">---</strong>
+          </div>
+          <div class="data-row">
+            <span>AUDIO SOURCE</span>
+            <strong id="audioSource">NONE</strong>
+          </div>
+        </section>
+
+        <section class="panel quick-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-tag">05 / QUICK TOOLS</span>
+              <h2>Quick controls</h2>
+            </div>
+          </div>
+
+          <button class="tool-button" id="enhanceBtn">
+            <span class="tool-icon">✧</span>
+            <span><strong>Sound Enhance</strong><small>Realçar a experiência sonora</small></span>
+            <span class="toggle" id="enhanceToggle"></span>
+          </button>
+
+          <button class="tool-button" id="monoBtn">
+            <span class="tool-icon">◉</span>
+            <span><strong>Reset Equalizer</strong><small>Voltar ao áudio original</small></span>
+            <span class="tool-arrow">↗</span>
+          </button>
+
+          <button class="tool-button" id="micShortcut">
+            <span class="tool-icon">⌁</span>
+            <span><strong>Live Monitor</strong><small>Testar entrada do microfone</small></span>
+            <span class="tool-arrow">↗</span>
+          </button>
+        </section>
+
+        <section class="tip-card">
+          <div class="tip-icon">✦</div>
+          <div>
+            <strong>PRO TIP</strong>
+            <p>Experimente os presets e ajuste cada frequência para encontrar seu próprio som.</p>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <footer>
+      <span>SOUNDLAB 2.0</span>
+      <span>BUILT FOR SOUND ENTHUSIASTS</span>
+      <span>© 2026</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
